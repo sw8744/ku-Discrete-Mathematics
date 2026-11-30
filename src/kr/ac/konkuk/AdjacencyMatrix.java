@@ -35,7 +35,6 @@ public class AdjacencyMatrix {
                         }
                         matrix[target - 1][node - 1] = weight;
                     }
-
                 }
                 this.matrices.add(matrix);
                 index++;
