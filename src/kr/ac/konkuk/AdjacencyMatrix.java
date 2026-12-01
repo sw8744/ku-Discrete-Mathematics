@@ -16,7 +16,7 @@ public class AdjacencyMatrix {
             Scanner scan = new Scanner(file);
 
             while(scan.hasNext()) {
-                int size = Integer.parseInt(scan.nextLine());
+                int size = Integer.parseInt(scan.nextLine().strip());
                 int[][] matrix = new int[size][size];
                 for(int i = 0; i < size; i++) {
                     String line = scan.nextLine();

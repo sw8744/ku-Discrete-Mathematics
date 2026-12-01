@@ -18,12 +18,10 @@ public class ShortestPath {
         return matrix.length;
     }
 
-    // dijkstra 알고리즘
     void sp(int n, int start, long[] dist, int[] prev) {
 
         boolean[] visited = new boolean[n];
 
-        // 초기화
         for (int i = 0; i < n; i++) {
             dist[i] = INF;
             prev[i] = NONE;
@@ -31,10 +29,7 @@ public class ShortestPath {
         }
         dist[start] = 0;
 
-        // 최단 거리와 경로 계산
         for (int k = 0; k < n; k++) {
-
-        	
             int u = NONE;
             for (int i = 0; i < n; i++) {
                 if (!visited[i] && (u == NONE || dist[i] < dist[u]))
@@ -54,7 +49,6 @@ public class ShortestPath {
         }
     }
 
-    // 경로를 스택에 저장하고, 스택에서 꺼내 경로 출력
     String PathBuilding(int target, int[] prev) {
         int[] stack = new int[prev.length];
         int top = 0, cur = target;
@@ -71,7 +65,6 @@ public class ShortestPath {
         return sb.toString();
     }
 
-    // 그래프 하나의 결과 출력
     void printShortestPaths(int graphNo, int n, int start, long[] dist, int[] prev) {
         System.out.println();
         System.out.println("그래프 [" + graphNo + "]");
@@ -90,7 +83,6 @@ public class ShortestPath {
         System.out.println("=========================");
     }
 
-    // 전체 실행
     void allShortestPath(AdjacencyMatrix input2) {
         System.out.println("2. 최단 경로 구하기 수행 결과");
 
