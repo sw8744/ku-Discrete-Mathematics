@@ -59,4 +59,19 @@ public class GraphSearch {
         }
         System.out.println();
     }
+
+    static void Search(AdjacencyMatrix input1) {
+        System.out.println("1. 그래프 탐방 수행 결과");
+        for(int i = 0; i < input1.getMatrices().size(); i++) {
+            int[][] matrix = input1.getMatrices().get(i);
+            GraphSearch gs = new GraphSearch(matrix);
+            System.out.println("\n그래프 [" + (i + 1) + "]");
+            System.out.println("----------------------------");
+            System.out.println("깊이 우선 탐색");
+            gs.DFS();
+            System.out.println("너비 우선 탐색");
+            gs.BFS();
+            System.out.println("============================");
+        }
+    }
 }
