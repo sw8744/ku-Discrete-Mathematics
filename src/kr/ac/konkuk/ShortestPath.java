@@ -4,22 +4,22 @@ import java.util.List;
 
 public class ShortestPath {
 
-    static final int MAX_VERTEX = 100;
-    static final long INF = Long.MAX_VALUE / 4;
-    static final int NONE = -1;
-    static final String SEP = " - ";
+    final int MAX_VERTEX = 100;
+    final long INF = Long.MAX_VALUE / 4;
+    final int NONE = -1;
+    final String SEP = " - ";
 
 
-    static int[][] GraphMatrix_2;
+    int[][] targetMatrix;
 
 
-    static int LoadGraph2(int[][] matrix) {
-        GraphMatrix_2 = matrix;
+    int loadGraph(int[][] matrix) {
+        targetMatrix = matrix;
         return matrix.length;
     }
 
     // dijkstra 알고리즘
-    static void DM_SP(int n, int start, long[] dist, int[] prev) {
+    void sp(int n, int start, long[] dist, int[] prev) {
 
         boolean[] visited = new boolean[n];
 
@@ -44,9 +44,9 @@ public class ShortestPath {
             visited[u] = true;
 
             for (int v = 0; v < n; v++) {
-                if (GraphMatrix_2[u][v] > 0 && !visited[v]) {
-                    if (dist[u] + GraphMatrix_2[u][v] < dist[v]) {
-                        dist[v] = dist[u] + GraphMatrix_2[u][v];
+                if (targetMatrix[u][v] > 0 && !visited[v]) {
+                    if (dist[u] + targetMatrix[u][v] < dist[v]) {
+                        dist[v] = dist[u] + targetMatrix[u][v];
                         prev[v] = u;
                     }
                 }
@@ -55,7 +55,7 @@ public class ShortestPath {
     }
 
     // 경로를 스택에 저장하고, 스택에서 꺼내 경로 출력
-    static String PathBuilding(int target, int[] prev) {
+    String PathBuilding(int target, int[] prev) {
         int[] stack = new int[prev.length];
         int top = 0, cur = target;
 
@@ -72,7 +72,7 @@ public class ShortestPath {
     }
 
     // 그래프 하나의 결과 출력
-    static void PrintShortestPaths(int graphNo, int n, int start, long[] dist, int[] prev) {
+    void printShortestPaths(int graphNo, int n, int start, long[] dist, int[] prev) {
         System.out.println();
         System.out.println("그래프 [" + graphNo + "]");
         System.out.println("---------------------------");
@@ -91,7 +91,7 @@ public class ShortestPath {
     }
 
     // 전체 실행
-    static void AllShortestPath(AdjacencyMatrix input2) {
+    void allShortestPath(AdjacencyMatrix input2) {
         System.out.println("2. 최단 경로 구하기 수행 결과");
 
         long[] dist = new long[MAX_VERTEX];
@@ -99,13 +99,13 @@ public class ShortestPath {
 
         List<int[][]> graphs = input2.getMatrices();
         for (int g = 0; g < graphs.size(); g++) {
-            int n = LoadGraph2(graphs.get(g));
+            int n = loadGraph(graphs.get(g));
             if (n < 1 || n > MAX_VERTEX) {
                 System.out.println("그래프 [" + (g + 1) + "] 정점 개수 오류: " + n);
                 continue;
             }
-            DM_SP(n, 0, dist, prev);
-            PrintShortestPaths(g + 1, n, 0, dist, prev);
+            sp(n, 0, dist, prev);
+            printShortestPaths(g + 1, n, 0, dist, prev);
         }
     }
 }

@@ -2,16 +2,25 @@ package kr.ac.konkuk;
 
 import java.util.Queue;
 import java.util.ArrayDeque;
+import java.util.List;
 
 public class GraphSearch {
-    private int[][] Matrix;
+    private int[][] matrix;
     private int size;
 
-    public GraphSearch(int[][] matrix){
-        this.Matrix = matrix;
+    GraphSearch() {
+    }
+
+    public GraphSearch(int[][] matrix) {
+        loadGraph(matrix);
+    }
+
+    private void loadGraph(int[][] matrix) {
+        this.matrix = matrix;
         this.size = matrix.length;
     }
-    public void DFS() {
+
+    public void dfs() {
         boolean[] visited = new boolean[size];
 
         dfs_rec(0,visited);
@@ -27,14 +36,13 @@ public class GraphSearch {
         System.out.print(current+1);
 
         for (int next = 0; next < size; next++){
-
-            if (Matrix[current][next] == 1 && !visited[next]){
+            if (matrix[current][next] == 1 && !visited[next]){
                 dfs_rec(next,visited);
             }
         }
     }
 
-    public void BFS() {
+    public void bfs() {
         boolean[] visited = new boolean[size];
 
         Queue<Integer> queue = new ArrayDeque<>();
@@ -51,7 +59,7 @@ public class GraphSearch {
             System.out.print(current+1);
             for (int next = 0; next < size; next++){
 
-                if (Matrix[current][next] == 1 && !visited[next]){
+                if (matrix[current][next] == 1 && !visited[next]){
                     visited[next] = true;
                     queue.offer(next);
                 }
@@ -60,18 +68,22 @@ public class GraphSearch {
         System.out.println();
     }
 
-    static void Search(AdjacencyMatrix input1) {
+    void search(AdjacencyMatrix input1) {
         System.out.println("1. 그래프 탐방 수행 결과");
-        for(int i = 0; i < input1.getMatrices().size(); i++) {
-            int[][] matrix = input1.getMatrices().get(i);
-            GraphSearch gs = new GraphSearch(matrix);
-            System.out.println("\n그래프 [" + (i + 1) + "]");
-            System.out.println("----------------------------");
-            System.out.println("깊이 우선 탐색");
-            gs.DFS();
-            System.out.println("너비 우선 탐색");
-            gs.BFS();
-            System.out.println("============================");
+        List<int[][]> graphs = input1.getMatrices();
+        for (int i = 0; i < graphs.size(); i++) {
+            loadGraph(graphs.get(i));
+            printSearchResults(i + 1);
         }
+    }
+
+    private void printSearchResults(int graphNo) {
+        System.out.println("\n그래프 [" + graphNo + "]");
+        System.out.println("----------------------------");
+        System.out.println("깊이 우선 탐색");
+        dfs();
+        System.out.println("너비 우선 탐색");
+        bfs();
+        System.out.println("============================");
     }
 }

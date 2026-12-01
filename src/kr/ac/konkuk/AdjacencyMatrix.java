@@ -20,7 +20,7 @@ public class AdjacencyMatrix {
                 int[][] matrix = new int[size][size];
                 for(int i = 0; i < size; i++) {
                     String line = scan.nextLine();
-                    String[] info = line.split(" ");
+                    String[] info = line.strip().split(" ");
                     int target = Integer.parseInt(info[0]);
                     int node;
                     int weight;

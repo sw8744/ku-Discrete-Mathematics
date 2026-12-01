@@ -5,10 +5,10 @@ public class Main {
         AdjacencyMatrix input1 = new AdjacencyMatrix("input1.txt", false);
         AdjacencyMatrix input2 = new AdjacencyMatrix("input2.txt", true);
 
-        GraphSearch.Search(input1);
+        new GraphSearch().search(input1);
 
         System.out.println();
 
-        ShortestPath.AllShortestPath(input2);
+        new ShortestPath().allShortestPath(input2);
     }
 }
