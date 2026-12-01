@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class AdjacencyMatrix {
-    List<int[][]> matrices = new ArrayList<>();
-    int index = 0;
+    private List<int[][]> matrices = new ArrayList<>();
+    private int index = 0;
 
     AdjacencyMatrix(String path, boolean hasWeight) {
         File file = new File(path);
@@ -44,6 +44,10 @@ public class AdjacencyMatrix {
             System.out.println("파일이 존재하지 않음");
             throw new RuntimeException(e);
         }
+    }
+
+    public List<int[][]> getMatrices() {
+        return matrices;
     }
 
     @Override
